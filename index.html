@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Fitness | Ignite Your Passion for Movement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        fire: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                            950: '#431407',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                            600: '#404040',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'flame-flicker': 'flameFlicker 0.1s ease-in-out infinite alternate',
+                        'pulse-fire': 'pulseFire 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(234, 88, 12, 0.3)' },
+                            '100%': { boxShadow: '0 0 40px rgba(234, 88, 12, 0.6)' },
+                        },
+                        flameFlicker: {
+                            '0%': { opacity: '0.8', transform: 'scale(1)' },
+                            '100%': { opacity: '1', transform: 'scale(1.02)' },
+                        },
+                        pulseFire: {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%': { opacity: '0.8' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        .glass-dark {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(234, 88, 12, 0.1);
+        }
+        
+        .text-gradient-fire {
+            background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Section Transitions */
+        .section-transition {
+            position: relative;
+            height: 100px;
+            overflow: hidden;
+        }
+        
+        .flame-transition {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(234, 88, 12, 0.3), transparent);
+            filter: blur(20px);
+        }
+        
+        .flame-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .flame-particle {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(to top, #ea580c, transparent);
+            border-radius: 50%;
+            animation: rise 3s ease-in infinite;
+            opacity: 0;
+        }
+        
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Mobile Page Transition Effect */
+        .mobile-page-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 40;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-page-indicator {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+        
+        .page-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(234, 88, 12, 0.3);
+            border: 1px solid rgba(234, 88, 12, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .page-dot.active {
+            background: #ea580c;
+            box-shadow: 0 0 10px #ea580c;
+            transform: scale(1.3);
+        }
+        
+        /* Image Hover Effects with Flame Transition */
+        .image-flame-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-flame-container img {
+            transition: all 0.5s ease;
+            filter: brightness(0.6) contrast(1.1);
+        }
+        
+        .image-flame-container:hover img {
+            filter: brightness(1.1) contrast(1.2);
+            transform: scale(1.05);
+        }
+        
+        .flame-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(234, 88, 12, 0) 0%, rgba(234, 88, 12, 0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        
+        .image-flame-container:hover .flame-overlay {
+            opacity: 1;
+            animation: flamePulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes flamePulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .flame-border {
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            transition: all 0.5s ease;
+        }
+        
+        .image-flame-container:hover .flame-border {
+            border-color: rgba(234, 88, 12, 0.6);
+            box-shadow: inset 0 0 30px rgba(234, 88, 12, 0.3), 0 0 30px rgba(234, 88, 12, 0.3);
+        }
+        
+        /* Icon Hover Effects */
+        .icon-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .icon-hover:hover {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.8));
+            color: #f97316;
+        }
+        
+        /* Custom Icons */
+        .lotus-icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .flame-icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .card-dark {
+            background: linear-gradient(145deg, #171717 0%, #0f0f0f 100%);
+            border: 1px solid rgba(234, 88, 12, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .card-dark:hover {
+            border-color: rgba(234, 88, 12, 0.3);
+            box-shadow: 0 10px 40px rgba(234, 88, 12, 0.1);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #ea580c;
+            border-radius: 4px;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .modalal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modalal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modalal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modalal-overlay.active .modalal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        /* Contact Form Styles */
+        .form-input {
+            background: rgba(23, 23, 23, 0.8);
+            border: 1px solid rgba(234, 88, 12, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #ea580c;
+            box-shadow: 0 0 20px rgba(234, 88, 12, 0.2);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(234, 88, 12, 0.4);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-fire-900 selection:text-fire-100">
+
+    <!-- Mobile Page Indicator -->
+    <div class="mobile-page-indicator">
+        <div class="page-dot active" data-section="hero"></div>
+        <div class="page-dot" data-section="intro"></div>
+        <div class="page-dot" data-section="modalities"></div>
+        <div class="page-dot" data-section="philosophy"></div>
+        <div class="page-dot" data-section="studio"></div>
+        <div class="page-dot" data-section="testimonials"></div>
+        <div class="page-dot" data-section="contact"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-16 h-16 md:w-20 md:h-20 relative transition-transform group-hover:scale-105">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAD/f2NhQlgAAP9/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvpqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmNmMTc0MGNlLTVhZT" 
+                         alt="Fire Fitness Logo" 
+                         class="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(234,88,12,0.5)]">
+                </div>
+                <div class="hidden md:block">
+                    <span class="font-display text-2xl font-semibold text-white tracking-wider block leading-none">FIRE</span>
+                    <span class="text-xs text-fire-400 tracking-[0.2em] uppercase">Fitness & Yoga</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#modalities" class="text-sm font-medium text-gray-300 hover:text-fire-400 transition-colors uppercase tracking-widest">Modalities</a>
+                <a href="#philosophy" class="text-sm font-medium text-gray-300 hover:text-fire-400 transition-colors uppercase tracking-widest">Philosophy</a>
+                <a href="#studio" class="text-sm font-medium text-gray-300 hover:text-fire-400 transition-colors uppercase tracking-widest">Studio</a>
+                <a href="#community" class="text-sm font-medium text-gray-300 hover:text-fire-400 transition-colors uppercase tracking-widest">Community</a>
+                <button onclick="openModal()" class="px-6 py-3 bg-gradient-to-r from-fire-700 to-fire-600 text-white text-sm font-medium rounded-sm hover:from-fire-600 hover:to-fire-500 transition-all shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:shadow-[0_0_30px_rgba(234,88,12,0.5)] uppercase tracking-wider">
+                    Start Your Journey
+                </button>
+            </div>
+            
+            <button class="md:hidden text-white icon-hover" onclick="toggleMobileMenu()">
+                <svg class="flame-icon" viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full glass-dark py-6 px-6 border-t border-fire-900/30">
+            <div class="flex flex-col gap-4">
+                <a href="#modalities" class="text-gray-300 font-medium py-2 border-b border-dark-700">Modalities</a>
+                <a href="#philosophy" class="text-gray-300 font-medium py-2 border-b border-dark-700">Philosophy</a>
+                <a href="#studio" class="text-gray-300 font-medium py-2 border-b border-dark-700">Studio</a>
+                <a href="#community" class="text-gray-300 font-medium py-2 border-b border-dark-700">Community</a>
+                <button onclick="openModal()" class="mt-4 w-full py-3 bg-fire-700 text-white rounded-sm font-medium uppercase tracking-wider">Start Your Journey</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden bg-dark-900">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&auto=format&fit=crop&q=80" 
+                 alt="Yoga practice" 
+                 class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-900/50 via-dark-900/70 to-dark-900"></div>
+        </div>
+        
+        <div class="absolute top-1/4 left-10 w-32 h-32 rounded-full bg-fire-600/20 blur-[100px] animate-float"></div>
+        <div class="absolute bottom-1/3 right-10 w-48 h-48 rounded-full bg-orange-600/20 blur-[100px] animate-float" style="animation-delay: 2s;"></div>
+        
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto animate-fade-in-up pt-20">
+            <div class="mb-8 flex justify-center">
+                <div class="w-32 h-32 md:w-40 md:h-40 relative">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAD/f2NhQlgAAP9/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvpqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmNmMTc0MGNlLTVhZT" 
+                         alt="Fire Fitness" 
+                         class="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(234,88,12,0.6)] animate-glow">
+                </div>
+            </div>
+            
+            <p class="text-fire-400 font-display tracking-[0.4em] uppercase text-sm mb-6">Welcome to Fire Fitness</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-medium leading-tight mb-8">
+                Ignite Your <br>
+                <span class="text-gradient-fire italic">Inner Fire</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                Where Pilates, Yoga, Barre, and Resistance Training converge to transform your <span class="text-fire-400">mobility</span>, <span class="text-fire-400">functionality</span>, and <span class="text-gold-400">passion for life</span>.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('modalities').scrollIntoView({behavior: 'smooth'})" 
+                        class="px-10 py-4 border border-fire-600 text-fire-400 rounded-sm font-medium hover:bg-fire-600 hover:text-white transition-all uppercase tracking-widest text-sm">
+                    Explore Classes
+                </button>
+                <button onclick="openModal()" class="px-10 py-4 bg-gradient-to-r from-fire-700 via-fire-600 to-orange-600 text-white rounded-sm font-medium hover:shadow-[0_0_30px_rgba(234,88,12,0.4)] transition-all uppercase tracking-widest text-sm">
+                    Book a Class
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-fire-600 icon-hover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-900">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-1"></div>
+    </div>
+
+    <!-- Introduction -->
+    <section id="intro" class="py-24 px-6 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-fire-900/20 blur-[150px] rounded-full"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <div class="flex justify-center mb-6">
+                <svg class="w-10 h-10 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="currentColor" opacity="0.3"/>
+                    <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="currentColor"/>
+                </svg>
+            </div>
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-8 italic">Movement is Medicine</h2>
+            <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                At Fire Fitness, we believe that true wellness transcends the physical. Our unique fusion of four powerful modalities creates a holistic approach to fitness that nurtures your body, calms your mind, and ignites your spirit.
+            </p>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-fire-600 to-transparent mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-800">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-2"></div>
+    </div>
+
+    <!-- Four Modalities Grid -->
+    <section id="modalities" class="py-24 px-6 bg-dark-800 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(234,88,12,0.05),transparent_50%)]"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-20 reveal">
+                <p class="text-fire-500 font-display tracking-[0.3em] uppercase text-sm mb-4">Our Approach</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-white">Four Pillars of <span class="text-gradient-fire">Transformation</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pilates -->
+                <div class="group cursor-pointer reveal">
+                    <div class="card-dark rounded-lg overflow-hidden mb-6 aspect-[3/4] image-flame-container relative">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&auto=format&fit=crop&q=80" 
+                             alt="Pilates core strengthening" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="w-14 h-14 rounded-full bg-dark-700 border border-fire-900/50 flex items-center justify-center mx-auto mb-4 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] transition-all icon-hover">
+                            <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L9 7h6l-3-5z"/>
+                                <path d="M12 7v15"/>
+                                <path d="M8 12l4-3 4 3"/>
+                                <circle cx="12" cy="17" r="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-3 tracking-wide">Pilates</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Core strength and controlled movement for functional stability and spinal health.</p>
+                    </div>
+                </div>
+
+                <!-- Yoga -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <div class="card-dark rounded-lg overflow-hidden mb-6 aspect-[3/4] image-flame-container relative">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format&fit=crop&q=80" 
+                             alt="Yoga flow practice" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="w-14 h-14 rounded-full bg-dark-700 border border-fire-900/50 flex items-center justify-center mx-auto mb-4 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] transition-all icon-hover">
+                            <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                <path d="M12 6v12M6 12h12"/>
+                                <path d="M8 8l8 8M16 8l-8 8" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-3 tracking-wide">Yoga</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Fluid sequences and breathwork to enhance flexibility, balance, and mental clarity.</p>
+                    </div>
+                </div>
+
+                <!-- Barre -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="card-dark rounded-lg overflow-hidden mb-6 aspect-[3/4] image-flame-container relative">
+                        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&auto=format&fit=crop&q=80" 
+                             alt="Barre fitness class" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="w-14 h-14 rounded-full bg-dark-700 border border-fire-900/50 flex items-center justify-center mx-auto mb-4 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] transition-all icon-hover">
+                            <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 20h16"/>
+                                <path d="M6 20V10l6-6 6 6v10"/>
+                                <circle cx="12" cy="10" r="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-3 tracking-wide">Barre</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Ballet-inspired movements that sculpt lean muscles and improve posture.</p>
+                    </div>
+                </div>
+
+                <!-- Resistance Training - Fixed Image -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 300ms;">
+                    <div class="card-dark rounded-lg overflow-hidden mb-6 aspect-[3/4] image-flame-container relative">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop&q=80" 
+                             alt="Resistance training strength" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="text-center px-4">
+                        <div class="w-14 h-14 rounded-full bg-dark-700 border border-fire-900/50 flex items-center justify-center mx-auto mb-4 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] transition-all icon-hover">
+                            <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 4h12M6 20h12M6 12h12"/>
+                                <path d="M4 8h16M4 16h16"/>
+                                <path d="M2 6v12M22 6v12"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-2xl text-white mb-3 tracking-wide">Resistance</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Targeted strength training to build bone density and metabolic health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-900">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-3"></div>
+    </div>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 px-6 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-1/2 right-0 w-[600px] h-[600px] bg-fire-900/10 blur-[150px] rounded-full translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <p class="text-fire-500 font-display tracking-[0.3em] uppercase text-sm mb-4">Our Philosophy</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-8 leading-tight">
+                        Quality of Life Through <br>
+                        <span class="text-gradient-fire italic">Conscious Movement</span>
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start group">
+                            <div class="w-14 h-14 rounded-lg bg-dark-800 border border-fire-900/30 flex items-center justify-center flex-shrink-0 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.2)] transition-all icon-hover">
+                                <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl text-white mb-2 tracking-wide">Mobility</h4>
+                                <p class="text-gray-500 leading-relaxed">Maintain freedom of movement throughout your lifetime with joints that move fluidly and without pain.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6 items-start group">
+                            <div class="w-14 h-14 rounded-lg bg-dark-800 border border-fire-900/30 flex items-center justify-center flex-shrink-0 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.2)] transition-all icon-hover">
+                                <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl text-white mb-2 tracking-wide">Functionality</h4>
+                                <p class="text-gray-500 leading-relaxed">Build strength that translates to real life—picking up your children, gardening, or dancing until dawn.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6 items-start group">
+                            <div class="w-14 h-14 rounded-lg bg-dark-800 border border-fire-900/30 flex items-center justify-center flex-shrink-0 group-hover:border-fire-600 group-hover:shadow-[0_0_20px_rgba(234,88,12,0.2)] transition-all icon-hover">
+                                <svg class="w-6 h-6 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-xl text-white mb-2 tracking-wide">Passion</h4>
+                                <p class="text-gray-500 leading-relaxed">Rediscover the joy of embodiment. Movement should feel like celebration, not punishment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="image-flame-container rounded-lg overflow-hidden mt-12">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&auto=format&fit=crop&q=80" 
+                                 alt="Functional fitness" 
+                                 class="w-full h-64 object-cover border border-dark-700">
+                            <div class="flame-overlay"></div>
+                            <div class="flame-border"></div>
+                        </div>
+                        <div class="image-flame-container rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80" 
+                                 alt="Strength training" 
+                                 class="w-full h-64 object-cover border border-dark-700">
+                            <div class="flame-overlay"></div>
+                            <div class="flame-border"></div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-40 h-40 bg-gradient-to-br from-fire-600 to-orange-700 rounded-lg flex items-center justify-center text-white text-center p-6 shadow-[0_0_40px_rgba(234,88,12,0.4)] animate-glow">
+                        <div>
+                            <p class="font-serif text-3xl italic">Join</p>
+                            <p class="text-xs font-medium mt-1 uppercase tracking-widest">the Movement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-800">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-4"></div>
+    </div>
+
+    <!-- Studio/Space Section -->
+    <section id="studio" class="py-24 px-6 bg-dark-800 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <p class="text-fire-500 font-display tracking-[0.3em] uppercase text-sm mb-4">The Space</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-white">A Sanctuary for <span class="text-gradient-fire">Transformation</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="md:col-span-2 reveal">
+                    <div class="image-flame-container rounded-lg overflow-hidden h-[500px] border border-dark-700 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&auto=format&fit=crop&q=80" 
+                             alt="Fire Fitness studio interior" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="image-flame-container rounded-lg overflow-hidden h-[240px] border border-dark-700 shadow-xl reveal">
+                        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&auto=format&fit=crop&q=80" 
+                             alt="Yoga studio detail" 
+                             class="w-full h-full object-cover">
+                        <div class="flame-overlay"></div>
+                        <div class="flame-border"></div>
+                    </div>
+                    <div class="bg-gradient-to-br from-dark-900 to-dark-800 text-white rounded-lg p-8 h-[240px] flex flex-col justify-center border border-fire-900/30 shadow-xl reveal relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-fire-600/10 blur-[50px] rounded-full"></div>
+                        <svg class="w-8 h-8 text-fire-500 mb-4 icon-hover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <h3 class="font-display text-2xl mb-3 tracking-wide">Visit Us</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            128 Flame Street<br>
+                            Wellness District<br>
+                            <span class="text-fire-400 mt-2 block">Open daily 6AM - 9PM</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div class="text-center p-8 rounded-lg bg-dark-900/50 border border-dark-700 reveal hover:border-fire-900/50 transition-colors group">
+                    <div class="w-16 h-16 rounded-full bg-dark-800 border border-fire-900/30 flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(234,88,12,0.1)] icon-hover">
+                        <svg class="w-8 h-8 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            <circle cx="12" cy="12" r="5"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl text-white mb-2 tracking-wide">Infrared Heated</h4>
+                    <p class="text-gray-500 text-sm">Detoxifying warmth for deeper stretches and enhanced recovery.</p>
+                </div>
+                <div class="text-center p-8 rounded-lg bg-dark-900/50 border border-dark-700 reveal hover:border-fire-900/50 transition-colors group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 rounded-full bg-dark-800 border border-fire-900/30 flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(234,88,12,0.1)] icon-hover">
+                        <svg class="w-8 h-8 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl text-white mb-2 tracking-wide">Small Classes</h4>
+                    <p class="text-gray-500 text-sm">Maximum 12 students per class for personalized attention.</p>
+                </div>
+                <div class="text-center p-8 rounded-lg bg-dark-900/50 border border-dark-700 reveal hover:border-fire-900/50 transition-colors group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 rounded-full bg-dark-800 border border-fire-900/30 flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(234,88,12,0.1)] icon-hover">
+                        <svg class="w-8 h-8 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display text-xl text-white mb-2 tracking-wide">Eco-Conscious</h4>
+                    <p class="text-gray-500 text-sm">Sustainable cork flooring and organic cotton props only.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-900">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-5"></div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-6 bg-dark-900 relative overflow-hidden border-y border-fire-900/20">
+        <div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_49%,rgba(234,88,12,0.03)_50%,transparent_51%)] bg-[length:20px_20px]"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <p class="font-serif text-5xl md:text-6xl text-gradient-fire mb-2">4</p>
+                    <p class="text-fire-600 text-sm uppercase tracking-[0.2em] font-medium">Modalities</p>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <p class="font-serif text-5xl md:text-6xl text-gradient-fire mb-2">50+</p>
+                    <p class="text-fire-600 text-sm uppercase tracking-[0.2em] font-medium">Classes Weekly</p>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <p class="font-serif text-5xl md:text-6xl text-gradient-fire mb-2">2k+</p>
+                    <p class="text-fire-600 text-sm uppercase tracking-[0.2em] font-medium">Members</p>
+                </div>
+                <div class="reveal" style="transition-delay: 300ms;">
+                    <p class="font-serif text-5xl md:text-6xl text-gradient-fire mb-2">98%</p>
+                    <p class="text-fire-600 text-sm uppercase tracking-[0.2em] font-medium">Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-800">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-6"></div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="community" class="py-24 px-6 bg-dark-800 relative">
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-fire-900/10 blur-[150px] rounded-full -translate-x-1/2"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20 reveal">
+                <p class="text-fire-500 font-display tracking-[0.3em] uppercase text-sm mb-4">Community</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-white">Stories of <span class="text-gradient-fire">Transformation</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-dark p-8 rounded-lg relative group reveal hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-gray-400 mb-8 italic leading-relaxed">"Fire Fitness completely changed my relationship with exercise. At 52, I have better mobility than I did in my 30s. The combination of barre and resistance training has eliminated my chronic back pain."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-dark-700 overflow-hidden border border-fire-900/30">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=80" alt="Sarah M." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-display text-white tracking-wide">Sarah Mitchell</p>
+                            <p class="text-xs text-fire-500 uppercase tracking-wider">Member since 2022</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-dark p-8 rounded-lg relative group reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 100ms;">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-gray-400 mb-8 italic leading-relaxed">"The yoga classes here are transcendent. It's not just stretching—it's a moving meditation that has brought so much passion back into my daily routine. I leave every class feeling reborn."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-dark-700 overflow-hidden border border-fire-900/30">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="James K." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-display text-white tracking-wide">James Chen</p>
+                            <p class="text-xs text-fire-500 uppercase tracking-wider">Member since 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-dark p-8 rounded-lg relative group reveal hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 200ms;">
+                    <div class="flex gap-1 mb-6">
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 text-fire-500 icon-hover" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="text-gray-400 mb-8 italic leading-relaxed">"As a former athlete, I thought I knew fitness. Fire Fitness taught me functional movement that has made me stronger and more agile than my competitive days. The instructors are world-class."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-dark-700 overflow-hidden border border-fire-900/30">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Elena R." class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-display text-white tracking-wide">Elena Rodriguez</p>
+                            <p class="text-xs text-fire-500 uppercase tracking-wider">Member since 2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flame Transition -->
+    <div class="section-transition bg-dark-900">
+        <div class="flame-transition"></div>
+        <div class="flame-particles" id="flame-particles-7"></div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-dark-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(234,88,12,0.1),transparent_50%)]"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <p class="text-fire-500 font-display tracking-[0.3em] uppercase text-sm mb-4">Get In Touch</p>
+                <h2 class="font-serif text-4xl md:text-6xl text-white mb-6">Start Your <span class="text-gradient-fire">Journey</span></h2>
+                <p class="text-gray-400 text-lg">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            </div>
+            
+            <div class="card-dark rounded-lg p-8 md:p-12 reveal">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">First Name</label>
+                            <input type="text" name="firstName" required 
+                                   class="form-input w-full px-4 py-3 rounded-lg" 
+                                   placeholder="Jane">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Last Name</label>
+                            <input type="text" name="lastName" required 
+                                   class="form-input w-full px-4 py-3 rounded-lg" 
+                                   placeholder="Doe">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                        <input type="email" name="email" required 
+                               class="form-input w-full px-4 py-3 rounded-lg" 
+                               placeholder="jane@example.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Phone Number</label>
+                        <input type="tel" name="phone" 
+                               class="form-input w-full px-4 py-3 rounded-lg" 
+                               placeholder="(555) 123-4567">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Interested In</label>
+                        <select name="interest" class="form-input w-full px-4 py-3 rounded-lg">
+                            <option value="">Select a program...</option>
+                            <option value="pilates">Pilates</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="barre">Barre</option>
+                            <option value="resistance">Resistance Training</option>
+                            <option value="membership">General Membership</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                        <textarea name="message" rows="5" required 
+                                  class="form-input w-full px-4 py-3 rounded-lg resize-none" 
+                                  placeholder="Tell us about your fitness goals and how we can help you ignite your passion..."></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="submit-btn w-full py-4 text-white rounded-lg font-medium uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                        <span>Send Message</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </form>
+                
+                <div id="formSuccess" class="hidden text-center py-12">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-fire-900/30 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-fire-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 6L9 17l-5-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">Message Sent!</h3>
+                    <p class="text-gray-400">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6 relative overflow-hidden bg-dark-900">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=1920&auto=format&fit=crop&q=80" 
+                 alt="Group fitness class" 
+                 class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/90 to-dark-900/70"></div>
+        </div>
+        
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(234,88,12,0.15),transparent_70%)]"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+            <div class="w-24 h-24 mx-auto mb-8 relative">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAD/f2NhQlgAAP9/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvpqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmNmMTc0MGNlLTVhZT" 
+                     alt="Fire Fitness" 
+                     class="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(234,88,12,0.5)]">
+            </div>
+            
+            <h2 class="font-serif text-4xl md:text-6xl text-white mb-6 leading-tight">
+                Ready to <span class="text-gradient-fire italic">Ignite</span> Your Potential?
+            </h2>
+            <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                Your first class is complimentary. Experience the Fire Fitness difference and discover how our four modalities can transform your quality of life.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal()" class="px-12 py-4 bg-gradient-to-r from-fire-700 via-fire-600 to-orange-600 text-white rounded-sm font-medium hover:shadow-[0_0_40px_rgba(234,88,12,0.4)] transition-all uppercase tracking-widest text-sm">
+                    Claim Your Free Class
+                </button>
+                <button onclick="document.getElementById('modalities').scrollIntoView({behavior: 'smooth'})" class="px-12 py-4 border border-fire-700 text-fire-400 rounded-sm font-medium hover:bg-fire-900/20 transition-all uppercase tracking-widest text-sm">
+                    View Schedule
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-fire-900/20 text-gray-500 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 relative">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAD/f2NhQlgAAP9/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvpqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmNmMTc0MGNlLTVhZT" 
+                                 alt="Fire Fitness Logo" 
+                                 class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-display text-lg text-white tracking-wider block">FIRE</span>
+                            <span class="text-[10px] text-fire-500 tracking-[0.2em] uppercase">Fitness & Yoga</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Igniting passion for life through conscious movement. Four modalities, one community, infinite potential.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 border border-dark-700 flex items-center justify-center hover:border-fire-600 hover:text-fire-500 transition-all icon-hover">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 border border-dark-700 flex items-center justify-center hover:border-fire-600 hover:text-fire-500 transition-all icon-hover">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 border border-dark-700 flex items-center justify-center hover:border-fire-600 hover:text-fire-500 transition-all icon-hover">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                <path d="m10 15 5-3-5-3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-display mb-6 uppercase tracking-widest text-sm">Classes</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Pilates Flow</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Power Yoga</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Barre Sculpt</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Resistance Circuit</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Fusion Fire</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-display mb-6 uppercase tracking-widest text-sm">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Instructors</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-fire-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-display mb-6 uppercase tracking-widest text-sm">Newsletter</h4>
+                    <p class="text-sm mb-4">Subscribe for wellness tips and exclusive offers.</p>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');" class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email address" 
+                               class="bg-dark-800 border border-dark-700 rounded-sm px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-fire-600 transition-colors">
+                        <button type="submit" 
+                                class="bg-fire-700 text-white rounded-sm px-4 py-3 font-medium hover:bg-fire-600 transition-colors uppercase tracking-wider text-sm">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p>&copy; 2026 Fire Fitness. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modalal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4 bg-dark-900/90 backdrop-blur-sm">
+        <div class="modalal-content bg-dark-800 rounded-lg max-w-md w-full p-8 relative shadow-2xl border border-fire-900/30">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors icon-hover">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-4 relative">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAD/f2NhQlgAAP9/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvpqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmNmMTc0MGNlLTVhZT" 
+                         alt="Fire Fitness" 
+                         class="w-full h-full object-contain">
+                </div>
+                <h3 class="font-display text-2xl text-white mb-2 tracking-wide">Book Your Class</h3>
+                <p class="text-gray-500 text-sm">Start your transformation today. First class is free.</p>
+            </div>
+            
+            <form onsubmit="handleBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Full Name</label>
+                    <input type="text" required 
+                           class="w-full px-4 py-3 rounded-sm border border-dark-700 bg-dark-900 text-white placeholder-gray-600 focus:border-fire-600 focus:outline-none transition-colors" 
+                           placeholder="Jane Doe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                    <input type="email" required 
+                           class="w-full px-4 py-3 rounded-sm border border-dark-700 bg-dark-900 text-white placeholder-gray-600 focus:border-fire-600 focus:outline-none transition-colors" 
+                           placeholder="jane@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Preferred Modality</label>
+                    <select class="w-full px-4 py-3 rounded-sm border border-dark-700 bg-dark-900 text-white focus:border-fire-600 focus:outline-none transition-colors">
+                        <option>Pilates</option>
+                        <option>Yoga</option>
+                        <option>Barre</option>
+                        <option>Resistance Training</option>
+                        <option>Surprise Me!</option>
+                    </select>
+                </div>
+                <button type="submit" 
+                        class="w-full py-4 bg-gradient-to-r from-fire-700 to-fire-600 text-white rounded-sm font-medium hover:shadow-[0_0_20px_rgba(234,88,12,0.3)] transition-all uppercase tracking-wider mt-2">
+                    Confirm Booking
+                </button>
+            </form>
+            
+            <p class="text-center text-xs text-gray-600 mt-4">
+                By booking, you agree to our cancellation policy. 24-hour notice required.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize flame particles for transitions
+        function createFlameParticles(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'flame-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Create particles for all transition sections
+        for (let i = 1; i <= 7; i++) {
+            createFlameParticles('flame-particles-' + i);
+        }
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-dark', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass-dark', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+            
+            // Update mobile page indicators
+            updatePageIndicators();
+        });
+        
+        // Mobile page indicators
+        function updatePageIndicators() {
+            const sections = ['hero', 'intro', 'modalities', 'philosophy', 'studio', 'community', 'contact'];
+            const scrollPos = window.scrollY + window.innerHeight / 2;
+            
+            sections.forEach((section, index) => {
+                const element = document.getElementById(section);
+                const dot = document.querySelector(`[data-section="${section}"]`);
+                
+                if (element && dot) {
+                    const top = element.offsetTop;
+                    const bottom = top + element.offsetHeight;
+                    
+                    if (scrollPos >= top && scrollPos < bottom) {
+                        document.querySelectorAll('.page-dot').forEach(d => d.classList.remove('active'));
+                        dot.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Modal functions
+        function openModal() {
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function handleBooking(e) {
+            e.preventDefault();
+            alert('Thank you! Your booking request has been received. Check your email for confirmation.');
+            closeModal();
+        }
+        
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        
+        // Contact Form Handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Create email content
+            const subject = `New Inquiry from ${data.firstName} ${data.lastName} - Fire Fitness`;
+            const body = `
+New Contact Form Submission:
+
+Name: ${data.firstName} ${data.lastName}
+Email: ${data.email}
+Phone: ${data.phone || 'Not provided'}
+Interest: ${data.interest || 'Not specified'}
+
+Message:
+${data.message}
+
+---
+Sent from Fire Fitness Website
+            `;
+            
+            // Open email client
+            window.location.href = `mailto:criteriongrowth@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Show success message
+            this.style.display = 'none';
+            document.getElementById('formSuccess').classList.remove('hidden');
+            
+            // Reset after 5 seconds
+            setTimeout(() => {
+                this.reset();
+                this.style.display = 'block';
+                document.getElementById('formSuccess').classList.add('hidden');
+            }, 5000);
+        });
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Mobile page indicator clicks
+        document.querySelectorAll('.page-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const section = this.getAttribute('data-section');
+                const target = document.getElementById(section);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
